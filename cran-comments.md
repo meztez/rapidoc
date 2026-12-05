@@ -1,21 +1,21 @@
-## Test environments
-- R-hub windows-x86_64-devel (r-devel)
-- R-hub ubuntu-gcc-release (r-release)
-- R-hub fedora-clang-devel (r-devel)
-
 ## R CMD check results
-❯ On windows-x86_64-devel (r-devel)
-  checking for non-standard things in the check directory ... NOTE
 
-❯ On windows-x86_64-devel (r-devel)
-  checking for detritus in the temp directory ... NOTE
-  Found the following files/directories:
-    'lastMiKTeXException'
+Local check (`devtools::check(remote = TRUE, manual = TRUE)` on R 4.6.2, Fedora Linux 45):
 
-❯ On ubuntu-gcc-release (r-release), fedora-clang-devel (r-devel)
-  checking HTML version of manual ... NOTE
-  Skipping checking HTML validation: no command 'tidy' found
+0 errors ✔ | 0 warnings ✔ | 0 notes ✔
 
-0 errors ✔ | 0 warnings ✔ | 3 notes ✖
+## Downstream dependencies
 
-* This is an update release.
+We checked all 4 CRAN reverse dependencies (`plumber` 1.3.3, `plumber2` 0.2.0,
+`routr` 2.0.0, and `vetiver` 0.2.8), comparing `R CMD check` results between
+CRAN `rapidoc` 9.3.4 and dev `rapidoc` 15.0.0:
+
+* 0 new problems (0 new errors, 0 new warnings, 0 new notes; all 2,608
+  reverse-dependency testthat assertions pass identically).
+* Live headless Chromium verification confirmed zero console/HTTP errors and
+  intact rendering across `plumber`, `plumber2`/`routr`, and `vetiver`.
+
+## Notes
+
+* This is an update release bundling RapiDoc 15.0.0 with backward-compatibility
+  mappings for legacy RapiDoc v9/v10 styling attributes.

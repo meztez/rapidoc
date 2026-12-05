@@ -6,8 +6,8 @@ Generates `RapiDoc` documentation from an OAS Compliant API
 [![CRAN\_Status\_Badge](https://www.r-pkg.org/badges/version/rapidoc)](https://cran.r-project.org/package=rapidoc)
 [![R build
 status](https://github.com/meztez/rapidoc/workflows/R-CMD-check/badge.svg)](https://github.com/meztez/rapidoc/actions)
-[![RStudio
-community](https://img.shields.io/badge/community-plumber-blue?style=social&logo=rstudio&logoColor=75AADB)](https://community.rstudio.com/tag/plumber)
+[![Posit
+community](https://img.shields.io/badge/community-plumber-blue?style=social&logo=rstudio&logoColor=75AADB)](https://forum.posit.co/tag/plumber/86)
 <!-- badges: end -->
 
 `rapidoc` is a collection of `HTML`, `JavaScript`, `CSS` and fonts
@@ -17,7 +17,7 @@ Specification.
 The main purpose of this package is to enable package authors to create
 APIs that are compatible with
 [RapiDoc](https://rapidocui.com/) and
-[openapis.org](https://www.openapis.org/).
+[openapis.org](https://openapis.org/).
 
 Package authors providing web interfaces can serve the static files from
 `rapidoc_path()` using [httpuv](https://github.com/rstudio/httpuv) or
