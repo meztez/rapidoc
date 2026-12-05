@@ -7,12 +7,20 @@
 rapidoc_index()
 }
 \description{
-Retrieves the path to the rapidoc index file.
+Retrieves the path to the rapidoc index file. Note that RapiDoc v15 loads
+\code{rapidoc-min.js} as an ES module, so \code{index.html} should be served
+over HTTP (e.g. via \code{httpuv}, \code{plumber}, or \code{fiery}) rather
+than opened directly via \code{file://}.
 }
 \examples{
 \dontrun{
-if (interactive()) {
-  browseURL(rapidoc_index())
+if (interactive() && requireNamespace("httpuv", quietly = TRUE)) {
+  srv <- httpuv::startServer(
+    "127.0.0.1", 8080,
+    list(staticPaths = list("/" = rapidoc_path()))
+  )
+  browseURL("http://127.0.0.1:8080/index.html")
+  # When done: httpuv::stopServer(srv)
 } else {
   print(paste("You can use rapidoc under: ", rapidoc_index()))
 }

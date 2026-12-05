@@ -13,6 +13,7 @@ Description: A collection of 'HTML', 'JavaScript', 'CSS' and fonts
    <https://rapidocui.com/>.
 License: MIT + file LICENSE
 Suggests: 
+    httpuv,
     plumber (>= 1.0),
     testthat (>= 3.0.0)
 Encoding: UTF-8

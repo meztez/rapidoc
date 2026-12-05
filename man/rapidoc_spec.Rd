@@ -40,10 +40,11 @@ provided OpenAPI Specification URL.
 \examples{
 \dontrun{
 if (interactive()) {
-  slot1 <- '
-  <img slot="logo"
-  src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_\%22G\%22_Logo.svg"
-  width=36px/>'
+  slot1 <- paste0(
+    '<img slot="logo" ',
+    'src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_\%22G\%22_Logo.svg" ',
+    'width=36px/>'
+  )
   rapidoc_spec("https://petstore.swagger.io/v2/swagger.json",
                fonts_css = "./fonts.css",
                slots = c(slot1),

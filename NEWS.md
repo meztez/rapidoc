@@ -4,7 +4,8 @@
 - Preserves backward compatibility for legacy RapiDoc v9/v10 styling attributes (`header_color`, `bg_color`, `text_color`, `nav_*`, `regular_font`, `mono_font`, `font_size`, `nav_item_spacing`, `default_schema_tab = "model"`, and `theme = "light"`/`"dark"`) by translating them to their RapiDoc 15 CSS custom properties, `::part()` rules, or attribute equivalents.
 - Updates `rapidoc_spec()` to load specifications via `docEl.setAttribute("spec-url", ...)` while preserving the JavaScript string-injection contract used by `plumber`, `routr`, `plumber2`, and `vetiver`.
 - Fixes malformed empty attribute output when `rapidoc_spec()` is called without extra `...` options or with `NULL` options, and supports custom `fonts_css` stylesheets without causing 404 errors on the default `"./fonts.css"`.
-- Note: Upstream RapiDoc 15 defaults `color-scheme` to `"dark"` (previously OS-dependent) and `render-style` to `"read"` (previously `"focused"`), and loads `rapidoc-min.js` as an ES module (`type="module"`), which requires serving over HTTP(S) rather than opening `file://` directly.
+- Sets `color_scheme = "system"` by default in Plumber docs registration so `plumber` and `vetiver` continue following OS light/dark preferences (like RapiDoc 9.3.4).
+- Note: Upstream RapiDoc 15 defaults `color-scheme` to `"dark"` (for direct `rapidoc_spec()` calls) and `render-style` to `"read"` (previously `"focused"`), and loads `rapidoc-min.js` as an ES module (`type="module"`), which requires serving over HTTP(S) (e.g. via `httpuv`) rather than opening `file://` directly.
 
 # rapidoc 9.3.4
 

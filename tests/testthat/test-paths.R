@@ -16,7 +16,10 @@ test_that("rapidoc_path() and rapidoc_index() expose v15 offline assets", {
   expect_match(index_txt, '<rapi-doc id="thedoc"', fixed = TRUE)
   expect_false(grepl("AAA-BBB", index_txt, fixed = TRUE))
 
-  js_head <- paste(readLines(file.path(dist_dir, "rapidoc-min.js"), n = 10, warn = FALSE), collapse = "\n")
+  js_head <- paste(
+    readLines(file.path(dist_dir, "rapidoc-min.js"), n = 10, warn = FALSE),
+    collapse = "\n"
+  )
   expect_match(js_head, "rapidoc v15\\.")
   js_all <- paste(readLines(file.path(dist_dir, "rapidoc-min.js"), warn = FALSE), collapse = "\n")
   expect_false(grepl("fonts.gstatic.com", js_all, fixed = TRUE))
@@ -76,11 +79,12 @@ test_that("plumber docs contract works with JS spec_url expression", {
   expect_equal(docs$static(), rapidoc_path())
 
   html <- docs$index(heading_text = "Plumber 1.2.0")
-  expect_match(
-    html,
-    'const specUrl = "" + window.location.origin + window.location.pathname.replace(/(__docs__\\/|__docs__\\/index.html)$/, \'\') + \'openapi.json\' + "";',
-    fixed = TRUE
+  expected_plumber_js <- paste0(
+    'const specUrl = "" + window.location.origin + ',
+    "window.location.pathname.replace(/(__docs__\\/|__docs__\\/index.html)$/, '') + ",
+    '\'openapi.json\' + "";'
   )
+  expect_match(html, expected_plumber_js, fixed = TRUE)
   expect_match(html, 'docEl.setAttribute("spec-url", specUrl);', fixed = TRUE)
   expect_match(html, '<img slot="logo" src="./plumber.svg"', fixed = TRUE)
   expect_match(html, 'heading-text="Plumber 1.2.0"', fixed = TRUE)
@@ -88,24 +92,50 @@ test_that("plumber docs contract works with JS spec_url expression", {
   expect_match(html, 'allow-server-selection="false"', fixed = TRUE)
   expect_match(html, 'allow-authentication="false"', fixed = TRUE)
   expect_match(html, 'layout="column"', fixed = TRUE)
+  expect_match(html, 'color-scheme="system"', fixed = TRUE)
   expect_false(grepl("fonts.css", html, fixed = TRUE))
+
+  # Legacy theme/bg_color overrides plumber_docs()'s default color_scheme = "system"
+  html_plumber_light <- docs$index(heading_text = "Plumber 1.2.0", theme = "light")
+  expect_match(html_plumber_light, 'color-scheme="light"', fixed = TRUE)
+  expect_false(grepl('color-scheme="system"', html_plumber_light, fixed = TRUE))
+
+  html_plumber_bg_light <- docs$index(heading_text = "Plumber 1.2.0", bg_color = "#00DE9C")
+  expect_match(html_plumber_bg_light, 'color-scheme="light"', fixed = TRUE)
+
+  html_plumber_bg_dark <- docs$index(heading_text = "Plumber 1.2.0", bg_color = "#212121")
+  expect_match(html_plumber_bg_dark, 'color-scheme="dark"', fixed = TRUE)
+
+  # Explicit color_scheme is not overridden by legacy bg_color
+  html_plumber_explicit <- docs$index(
+    heading_text = "Plumber 1.2.0",
+    color_scheme = "dark",
+    bg_color = "#00DE9C"
+  )
+  expect_match(html_plumber_explicit, 'color-scheme="dark"', fixed = TRUE)
 })
 
 test_that("routr openapi_route() JS-injection contract works cleanly", {
-  rel_spec <- '(new URL("../openapi.json", window.location.origin + window.location.pathname)).toString()'
+  rel_spec <- paste0(
+    '(new URL("../openapi.json", ',
+    "window.location.origin + window.location.pathname)).toString()"
+  )
   html <- rapidoc_spec(paste0('" + ', rel_spec, ' + "'))
 
-  expect_match(
-    html,
-    'const specUrl = "" + (new URL("../openapi.json", window.location.origin + window.location.pathname)).toString() + "";',
-    fixed = TRUE
+  expected_routr_js <- paste0(
+    'const specUrl = "" + (new URL("../openapi.json", ',
+    'window.location.origin + window.location.pathname)).toString() + "";'
   )
+  expect_match(html, expected_routr_js, fixed = TRUE)
   expect_match(html, 'docEl.setAttribute("spec-url", specUrl);', fixed = TRUE)
   expect_match(html, '<rapi-doc id="thedoc"></rapi-doc>', fixed = TRUE)
 })
 
 test_that("plumber2 default DOC_ARGS via routr contract maps bg_color and text_color", {
-  rel_spec <- '(new URL("../openapi.json", window.location.origin + window.location.pathname)).toString()'
+  rel_spec <- paste0(
+    '(new URL("../openapi.json", ',
+    "window.location.origin + window.location.pathname)).toString()"
+  )
   html <- rapidoc_spec(
     paste0('" + ', rel_spec, ' + "'),
     slots = '<img slot="logo" src="./logo.svg" width=36px style="margin-left:7px"/>',
@@ -130,7 +160,10 @@ test_that("plumber2 default DOC_ARGS via routr contract maps bg_color and text_c
 
 test_that("vetiver pr_set_docs() contract maps header_color with contrast-aware text", {
   docs <- rapidoc:::plumber_docs()
-  vetiver_logo <- '<img slot="logo" src="../logo/vetiver.png"\n         width=55px style="margin-left:7px"/>'
+  vetiver_logo <- paste0(
+    '<img slot="logo" src="../logo/vetiver.png"\n',
+    '         width=55px style="margin-left:7px"/>'
+  )
   html <- docs$index(
     slots = vetiver_logo,
     heading_text = "vetiver 0.2.8",

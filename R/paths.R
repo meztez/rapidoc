@@ -4,8 +4,13 @@
 #'
 #' @examples
 #' \dontrun{
-#' if (interactive()) {
-#'   browseURL(rapidoc_path())
+#' if (interactive() && requireNamespace("httpuv", quietly = TRUE)) {
+#'   srv <- httpuv::startServer(
+#'     "127.0.0.1", 8080,
+#'     list(staticPaths = list("/" = rapidoc_path()))
+#'   )
+#'   browseURL("http://127.0.0.1:8080/")
+#'   # When done: httpuv::stopServer(srv)
 #' } else {
 #'   print(paste("You can explore rapidoc resources under: ", rapidoc_path()))
 #' }
@@ -21,12 +26,20 @@ rapidoc_path <- function() {
 
 #' Path to Rapidoc Index
 #'
-#' Retrieves the path to the rapidoc index file.
+#' Retrieves the path to the rapidoc index file. Note that RapiDoc v15 loads
+#' \code{rapidoc-min.js} as an ES module, so \code{index.html} should be served
+#' over HTTP (e.g. via \code{httpuv}, \code{plumber}, or \code{fiery}) rather
+#' than opened directly via \code{file://}.
 #'
 #' @examples
 #' \dontrun{
-#' if (interactive()) {
-#'   browseURL(rapidoc_index())
+#' if (interactive() && requireNamespace("httpuv", quietly = TRUE)) {
+#'   srv <- httpuv::startServer(
+#'     "127.0.0.1", 8080,
+#'     list(staticPaths = list("/" = rapidoc_path()))
+#'   )
+#'   browseURL("http://127.0.0.1:8080/index.html")
+#'   # When done: httpuv::stopServer(srv)
 #' } else {
 #'   print(paste("You can use rapidoc under: ", rapidoc_index()))
 #' }
@@ -68,6 +81,10 @@ escape_html_attr <- function(val) {
   val
 }
 
+is_unset_or_system_scheme <- function(val) {
+  is.null(val) || identical(tolower(trimws(as.character(val)[1L])), "system")
+}
+
 translate_legacy_options <- function(rapidoc_options) {
   host_vars <- character()
   css_rules <- character()
@@ -77,7 +94,7 @@ translate_legacy_options <- function(rapidoc_options) {
   if (!is.null(theme_val)) {
     theme_lower <- tolower(trimws(as.character(theme_val)[1L]))
     if (theme_lower %in% c("light", "dark")) {
-      if (is.null(rapidoc_options[["color-scheme"]])) {
+      if (is_unset_or_system_scheme(rapidoc_options[["color-scheme"]])) {
         rapidoc_options[["color-scheme"]] <- theme_lower
       }
       rapidoc_options[["theme"]] <- NULL
@@ -124,8 +141,13 @@ translate_legacy_options <- function(rapidoc_options) {
       if (is.null(rapidoc_options[["nav-bg-color"]])) {
         host_vars <- c(host_vars, paste0("--sidebar: ", css_val, ";"))
       }
-      if (is.null(rapidoc_options[["color-scheme"]]) && isTRUE(is_light_hex_color(css_val))) {
-        rapidoc_options[["color-scheme"]] <- "light"
+      if (is_unset_or_system_scheme(rapidoc_options[["color-scheme"]])) {
+        bg_is_light <- is_light_hex_color(css_val)
+        if (isTRUE(bg_is_light)) {
+          rapidoc_options[["color-scheme"]] <- "light"
+        } else if (identical(bg_is_light, FALSE)) {
+          rapidoc_options[["color-scheme"]] <- "dark"
+        }
       }
     }
     rapidoc_options[["bg-color"]] <- NULL
@@ -157,7 +179,10 @@ translate_legacy_options <- function(rapidoc_options) {
       if (isTRUE(is_light)) {
         css_rules <- c(
           css_rules,
-          paste0("rapi-doc#thedoc::part(section-header) { background: ", css_val, "; color: #111111; }"),
+          paste0(
+            "rapi-doc#thedoc::part(section-header) { background: ",
+            css_val, "; color: #111111; }"
+          ),
           paste0(
             "rapi-doc#thedoc::part(textbox-spec-url) { ",
             "background: rgba(255, 255, 255, 0.75); color: #111111; ",
@@ -167,7 +192,10 @@ translate_legacy_options <- function(rapidoc_options) {
       } else if (identical(is_light, FALSE)) {
         css_rules <- c(
           css_rules,
-          paste0("rapi-doc#thedoc::part(section-header) { background: ", css_val, "; color: #ffffff; }"),
+          paste0(
+            "rapi-doc#thedoc::part(section-header) { background: ",
+            css_val, "; color: #ffffff; }"
+          ),
           paste0(
             "rapi-doc#thedoc::part(textbox-spec-url) { ",
             "background: rgba(0, 0, 0, 0.25); color: #ffffff; ",
@@ -259,10 +287,11 @@ translate_legacy_options <- function(rapidoc_options) {
 #' @examples
 #' \dontrun{
 #' if (interactive()) {
-#'   slot1 <- '
-#'   <img slot="logo"
-#'   src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg"
-#'   width=36px/>'
+#'   slot1 <- paste0(
+#'     '<img slot="logo" ',
+#'     'src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" ',
+#'     'width=36px/>'
+#'   )
 #'   rapidoc_spec("https://petstore.swagger.io/v2/swagger.json",
 #'                fonts_css = "./fonts.css",
 #'                slots = c(slot1),
@@ -362,19 +391,25 @@ rapidoc_spec <- function(spec_url = "https://petstore.swagger.io/v2/swagger.json
 
 
 plumber_docs <- function() {
-  logo <- '<img slot="logo" src="./plumber.svg" width=36px style=\"margin-left:7px\"/>'
+  logo <- '<img slot="logo" src="./plumber.svg" width=36px style="margin-left:7px"/>'
   list(
     name = "rapidoc",
     index = function(fonts_css = "./fonts.css",
-                      slots = logo,
-                      heading_text = paste("Plumber", utils::packageVersion("plumber")),
-                      allow_server_selection = FALSE,
-                      primary_color = "#ea526f",
-                      allow_authentication = FALSE,
-                      layout = "column",
-                      ...) {
+                     slots = logo,
+                     heading_text = paste("Plumber", utils::packageVersion("plumber")),
+                     allow_server_selection = FALSE,
+                     primary_color = "#ea526f",
+                     allow_authentication = FALSE,
+                     layout = "column",
+                     color_scheme = "system",
+                     ...) {
       rapidoc::rapidoc_spec(
-        spec_url = "\" + window.location.origin + window.location.pathname.replace(/\\(__docs__\\\\/|__docs__\\\\/index.html\\)$/, '') + 'openapi.json' + \"",
+        spec_url = paste0(
+          "\" + window.location.origin + ",
+          "window.location.pathname.replace(",
+          "/\\(__docs__\\\\/|__docs__\\\\/index.html\\)$/, '') + ",
+          "'openapi.json' + \""
+        ),
         fonts_css = fonts_css,
         slots = slots,
         heading_text = heading_text,
@@ -382,6 +417,7 @@ plumber_docs <- function() {
         primary_color = primary_color,
         allow_authentication = allow_authentication,
         layout = layout,
+        color_scheme = color_scheme,
         ...
       )
     },
