@@ -4,9 +4,9 @@
 #' that generate RapiDoc documentation from an OpenAPI Specification.
 #'
 #' The main purpose of this package is to enable package authors to create
-#' APIs that are compatible with \url{https://mrin9.github.io/RapiDoc/}
+#' APIs that are compatible with \url{https://rapidocui.com/}
 #' and \url{https://www.openapis.org/}.
 #'
-#' To learn more about RapiDoc visit: \url{https://mrin9.github.io/RapiDoc/}
+#' To learn more about RapiDoc visit: \url{https://rapidocui.com/}
 #'
 "_PACKAGE"

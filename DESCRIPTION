@@ -1,7 +1,7 @@
 Package: rapidoc
 Type: Package
 Title: Generates 'RapiDoc' Documentation from an 'OpenAPI' Specification
-Version: 9.3.4
+Version: 15.0.0
 Authors@R: c(
     person("Bruno", "Tremblay", email = "openr@neoxone.com", role = c("aut", "cre")),
     person("Barret", "Schloerke", email = "barret@rstudio.com", role = "ctb",
@@ -10,7 +10,7 @@ Authors@R: c(
 Maintainer: Bruno Tremblay <openr@neoxone.com>
 Description: A collection of 'HTML', 'JavaScript', 'CSS' and fonts
   assets that generate 'RapiDoc' documentation from an 'OpenAPI' Specification:
-   <https://mrin9.github.io/RapiDoc/>.
+   <https://rapidocui.com/>.
 License: MIT + file LICENSE
 Suggests: 
     plumber (>= 1.0),
@@ -18,5 +18,5 @@ Suggests:
 Encoding: UTF-8
 URL: https://github.com/meztez/rapidoc
 BugReports: https://github.com/meztez/rapidoc/issues
-RoxygenNote: 7.2.3
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0

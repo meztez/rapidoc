@@ -16,7 +16,7 @@ Specification.
 
 The main purpose of this package is to enable package authors to create
 APIs that are compatible with
-[RapiDoc](https://mrin9.github.io/RapiDoc/) and
+[RapiDoc](https://rapidocui.com/) and
 [openapis.org](https://www.openapis.org/).
 
 Package authors providing web interfaces can serve the static files from
@@ -81,6 +81,6 @@ The full set of `RapiDoc` API attributes is supported.
 
 To learn more about `RapiDoc` visit:
 
--   [RapiDoc](https://mrin9.github.io/RapiDoc/)
+-   [RapiDoc](https://rapidocui.com/)
 -   [RapiDoc API attributes
-    reference](https://mrin9.github.io/RapiDoc/api.html)
+    reference](https://rapidocui.com/docs/rapidoc/reference/)

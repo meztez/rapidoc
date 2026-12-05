@@ -14,12 +14,20 @@ rapidoc_spec(
 \arguments{
 \item{spec_url}{Url to an OpenAPI specification}
 
-\item{fonts_css}{Path to the fonts css file if you want to use fonts other than the default one.}
+\item{fonts_css}{Optional path or URL to a CSS stylesheet for custom fonts.
+RapiDoc uses system fonts by default without external network requests;
+when set to a value other than the legacy default \code{"./fonts.css"}, a
+\code{<link rel="stylesheet">} tag is included in the page \code{<head>}.}
 
-\item{slots}{HTML content to include between `<rapi-doc>` and `</rapi-doc>`}
+\item{slots}{HTML content to include between \code{<rapi-doc>} and \code{</rapi-doc>}}
 
-\item{...}{Other options recognized by RapiDoc inside the `rapi-doc` tag. You can replace `-` by underscore in names.
-See https://mrin9.github.io/RapiDoc/api.html for a list of available options.}
+\item{...}{Other options recognized by RapiDoc inside the \code{rapi-doc} tag.
+You can replace \code{-} by underscore in names. Legacy RapiDoc v9/v10 styling
+attributes (such as \code{header_color}, \code{bg_color}, \code{text_color},
+\code{nav_*}, \code{regular_font}, \code{mono_font}, \code{font_size}, and
+\code{theme = "light"}/\code{"dark"}) are automatically mapped to their
+RapiDoc v15 CSS custom property, \code{::part()}, or attribute equivalents.
+See \url{https://rapidocui.com/docs/rapidoc/reference/} for a list of available options.}
 }
 \value{
 large string containing the contents of \code{\link{rapidoc_index}()} with
