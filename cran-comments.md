@@ -1,8 +1,15 @@
+## Test environments
+
+* Local Fedora Linux 45, R 4.6.2 (`devtools::check(remote = TRUE, manual = TRUE)`)
+* GitHub Actions `ubuntu-latest`: R-devel (2026-12-05 r91033), R 4.6.2 (release), R 4.5.3 (oldrel-1)
+* GitHub Actions `windows-latest`: R 4.6.2 ucrt (release)
+* GitHub Actions `macos-latest`: R 4.6.2 (release)
+
 ## R CMD check results
 
-Local check (`devtools::check(remote = TRUE, manual = TRUE)` on R 4.6.2, Fedora Linux 45):
-
 0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+
+(Verified across all local and GitHub Actions environments above.)
 
 ## Downstream dependencies
 
