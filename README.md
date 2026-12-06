@@ -6,8 +6,8 @@ Generates `RapiDoc` documentation from an OAS Compliant API
 [![CRAN\_Status\_Badge](https://www.r-pkg.org/badges/version/rapidoc)](https://cran.r-project.org/package=rapidoc)
 [![R build
 status](https://github.com/meztez/rapidoc/workflows/R-CMD-check/badge.svg)](https://github.com/meztez/rapidoc/actions)
-[![RStudio
-community](https://img.shields.io/badge/community-plumber-blue?style=social&logo=rstudio&logoColor=75AADB)](https://community.rstudio.com/tag/plumber)
+[![Posit
+community](https://img.shields.io/badge/community-plumber-blue?style=social&logo=rstudio&logoColor=75AADB)](https://forum.posit.co/tag/plumber/86)
 <!-- badges: end -->
 
 `rapidoc` is a collection of `HTML`, `JavaScript`, `CSS` and fonts
@@ -16,17 +16,23 @@ Specification.
 
 The main purpose of this package is to enable package authors to create
 APIs that are compatible with
-[RapiDoc](https://mrin9.github.io/RapiDoc/) and
-[openapis.org](https://www.openapis.org/).
+[RapiDoc](https://rapidocui.com/) and
+[openapis.org](https://openapis.org/).
 
 Package authors providing web interfaces can serve the static files from
 `rapidoc_path()` using [httpuv](https://github.com/rstudio/httpuv) or
-[fiery](https://github.com/thomasp85/fiery). As a start, we can also
-browse them by running
+[fiery](https://github.com/thomasp85/fiery). As a start, you can preview
+the bundled UI over HTTP with `httpuv`:
 
 ``` r
 library(rapidoc)
-browseURL(rapidoc_index())
+srv <- httpuv::startServer(
+  "127.0.0.1", 8080,
+  list(staticPaths = list("/" = rapidoc_path()))
+)
+browseURL("http://127.0.0.1:8080/")
+# When done:
+# httpuv::stopServer(srv)
 ```
 
 <img src="tools/readme/browse_rapidoc.png" width=450 />
@@ -81,6 +87,6 @@ The full set of `RapiDoc` API attributes is supported.
 
 To learn more about `RapiDoc` visit:
 
--   [RapiDoc](https://mrin9.github.io/RapiDoc/)
+-   [RapiDoc](https://rapidocui.com/)
 -   [RapiDoc API attributes
-    reference](https://mrin9.github.io/RapiDoc/api.html)
+    reference](https://rapidocui.com/docs/rapidoc/reference/)

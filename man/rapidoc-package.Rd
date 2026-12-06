@@ -11,10 +11,10 @@ that generate RapiDoc documentation from an OpenAPI Specification.
 }
 \details{
 The main purpose of this package is to enable package authors to create
-APIs that are compatible with \url{https://mrin9.github.io/RapiDoc/}
-and \url{https://www.openapis.org/}.
+APIs that are compatible with \url{https://rapidocui.com/}
+and \url{https://openapis.org/}.
 
-To learn more about RapiDoc visit: \url{https://mrin9.github.io/RapiDoc/}
+To learn more about RapiDoc visit: \url{https://rapidocui.com/}
 }
 \seealso{
 Useful links:
@@ -26,6 +26,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Bruno Tremblay \email{openr@neoxone.com}
+
+Authors:
+\itemize{
+  \item Bruno Tremblay \email{openr@neoxone.com}
+}
 
 Other contributors:
 \itemize{
